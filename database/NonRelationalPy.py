@@ -77,20 +77,24 @@ def create_object(object_id, json_data: json):
     print("Banco de dados does not exist.")
     return False
 
-# PRECISA SER ATUALIZADO!
-# AINDA NÃO TEM COMPARADOR PARA FAZER UPDATE DOS DADOS!
-def update_object(object_id, data_to_update: json):
-    """
-    NÃO USE!
-    Esta função ainda não está 100%!
-    """
+def update_object(object_id, data_to_update: object):
+    if isinstance(data_to_update, dict) == False:
+        print("Dados passados não são do tipo correto: Use uma 'dict' (dictionary)")
+        return False
+
     path_to_check = f"{config.PARTITION_PATH}/{object_id}.json"
+    file_dict = {}
 
     if check_if_dir_exists(path_to_check) == True:
-        with open(path_to_check, "r") as file:
-            print(json.load(file))
-
-    
+        with open(path_to_check, "r") as file_read:
+            file_dict = json.load(file_read)
+            file_dict.update(data_to_update)
+        
+        with open(path_to_check, "w") as file_update:
+            json.dump(file_dict, file_update)
+        
+        print("Objeto ATUALIZADO com sucesso!")
+        
 
 def remove_object(object_id):
     path_to_check = f"{config.PARTITION_PATH}/{object_id}.json"
