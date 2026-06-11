@@ -1,0 +1,10 @@
+** O QUE É O "NonRelationalPy.py" **
+    Direto e reto? Apenas um banco de dados gerenciado com código python.
+    Esse banco de dados usa uma estrutura simples de:
+    Banco de dados -> Partição -> Objetos
+
+** POR QUE SE CHAMA "NonRelationalPy.py" ?? **
+    Esse é um banco de dados não relacional. Ou seja, não possui estrutura de relação clara com outros
+    objetos como o SQL é. O SQL possibilita formas mais complexas de relação entre objetos salvos.
+    Como o propósito aqui é ser fácil de desenvolver, usei uma estrutura mais simples e direta, sendo chamada
+    tecnicamente de "Banco de dados NÃO RELACIONAL".
