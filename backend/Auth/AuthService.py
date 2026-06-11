@@ -1,8 +1,7 @@
-# AQUI SÃO APENAS PONTOS DE ENTRADA DE DADOS.
-# A SEPARAÇÃO ENTRE A LÓGICA E O PONTO DE ENTRADA DE DADOS ACONTECE PARA DESACLOPAR UMA CAMADA DE SOFTWARE DA OUTRA.
+import AuthController
 
-def register():
-    print("Null")
+def register(data: dict):
+    AuthController.register_user(data.user_name, data.password)
 
-def login():
-    print("Null")
+def login(data: dict):
+    AuthController.login_user(data.user_name, data.password)

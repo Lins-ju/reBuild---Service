@@ -5,7 +5,6 @@ import json
 
 CURRENT_DIR = os.curdir
 
-
 class _NRP_CONFIG:
     def __init__(self):
         self.CURRENT_DB_NAME = "none"  # Database Name
@@ -24,13 +23,8 @@ def check_if_dir_exists(dir: str):
         print("ERRO COM EXCEÇÃO: ", exception_thrown)
 
 
-def create_database():
-    if config.CURRENT_DB_NAME == "none":
-        print("'config.CURRENT_DB_NAME' não foi inicializado")
-        print(
-            "inicialize em alguma parte do seu código escrevendo: 'config.CURRENT_DB_NAME = SEUNOMEAQUI'"
-        )
-        return 0
+def create_database(db_name: str):
+    config.CURRENT_DB_NAME = db_name
 
     path_to_check = f"{CURRENT_DIR}/{config.CURRENT_DB_NAME}"
 
@@ -126,7 +120,7 @@ def get_object(object_id: str):
 
     if check_if_dir_exists(path_to_check) == True:
         with open(path_to_check, "r") as file:
-            return file.read()
+            return json.load(file)
 
     print(f"Objeto com nome {object_id} NÃO foi achado")
     return False
